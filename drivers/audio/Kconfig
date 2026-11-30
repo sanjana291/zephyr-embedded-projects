@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+if AUDIO
+
+if AUDIO_CODEC
+
+config AUDIO_TLV320AIC3106
+	bool "TLV320AIC3106 audio codec support"
+	default y
+	depends on DT_HAS_TI_TLV320AIC3106_ENABLED
+	select I2C
+	help
+	  Enable support for the Texas Instruments TLV320AIC3106 stereo audio
+	  codec.
+endif # AUDIO_CODEC
+
+endif # AUDIO

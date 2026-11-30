@@ -1,0 +1,16 @@
+#
+# Copyright 2026, Calixto Systems Pvt Ltd.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+identifier: imxrt1176_som/mimxrt1176/cm7
+name: Calixto imxrt1176_som CM7
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 16384
+flash: 8192
+vendor: calixto

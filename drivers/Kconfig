@@ -1,0 +1,4 @@
+rsource "rs-485/Kconfig"
+rsource "ethernet/Kconfig"
+rsource "audio/Kconfig"
+rsource "display/Kconfig"
