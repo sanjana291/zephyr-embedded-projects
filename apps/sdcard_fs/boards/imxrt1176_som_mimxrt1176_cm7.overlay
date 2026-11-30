@@ -1,0 +1,99 @@
+/*
+ * Copyright 2026 Calixto Systems Pvt Ltd
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+ / {
+	aliases {
+		sdhc0 = &usdhc2;
+	};
+
+	chosen {
+		zephyr,console = &lpuart10;
+		zephyr,shell-uart = &lpuart10;
+	};
+
+};
+
+&pinctrl{
+	pinmux_lpuart10: pinmux_lpuart10 {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_15_lpuart10_tx>,
+				<&iomuxc_gpio_ad_16_lpuart10_rx>;
+			drive-strength = "high";
+			bias-pull-up;
+			slew-rate = "fast";
+		};
+	};
+
+	pinmux_usdhc2: pinmux_usdhc2 {
+		group0 {
+			pinmux = <&iomuxc_gpio_sd_b2_00_usdhc2_data3>,
+				<&iomuxc_gpio_sd_b2_01_usdhc2_data2>,
+				<&iomuxc_gpio_sd_b2_02_usdhc2_data1>,
+				<&iomuxc_gpio_sd_b2_03_usdhc2_data0>,
+				<&iomuxc_gpio_sd_b2_05_usdhc2_cmd>;
+			drive-strength = "high";
+			bias-pull-up;
+		};
+		group1 {
+			pinmux = <&iomuxc_gpio_sd_b2_04_usdhc2_clk>;
+			drive-strength = "high";
+		};
+		group2 {
+			pinmux = <&iomuxc_gpio_ad_26_gpio9_io25>;
+			drive-strength = "high";
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+	pinmux_usdhc2_dat3_nopull: pinmux_usdhc2_dat3_nopull {
+		group0 {
+			pinmux = <&iomuxc_gpio_sd_b2_00_usdhc2_data3>;
+			bias-disable;
+			input-enable;
+		};
+		group1 {
+			pinmux =<&iomuxc_gpio_sd_b2_01_usdhc2_data2>,
+				<&iomuxc_gpio_sd_b2_02_usdhc2_data1>,
+				<&iomuxc_gpio_sd_b2_03_usdhc2_data0>,
+				<&iomuxc_gpio_sd_b2_05_usdhc2_cmd>, <&iomuxc_gpio_sd_b2_04_usdhc2_clk>;
+			drive-strength = "high";
+			bias-pull-up;
+			input-enable;
+		};
+		group2 {
+			pinmux = <&iomuxc_gpio_ad_26_gpio9_io25>;
+			drive-strength = "high";
+			bias-pull-up;
+			input-enable;
+		};
+	};
+
+};
+
+
+&lpuart10 {
+    status = "okay";
+	pinctrl-0 = <&pinmux_lpuart10>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+};
+
+&usdhc2 {
+    status = "okay";
+
+    pinctrl-0 = <&pinmux_usdhc2>;
+	pinctrl-1 = <&pinmux_usdhc2_dat3_nopull>;
+	pinctrl-names = "default", "nopull";
+
+    no-1-8-v;
+	detect-dat3;
+
+    mmc {
+        compatible = "zephyr,sdmmc-disk";
+        status = "okay";
+    };
+};
